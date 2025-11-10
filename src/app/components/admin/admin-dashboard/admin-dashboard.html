@@ -1,0 +1,108 @@
+<!-- src/app/components/admin/admin-dashboard/admin-dashboard.html -->
+<div class="admin-container">
+  <!-- Header del Admin -->
+  <div class="admin-header">
+    <h1>🔧 Panel Administrativo</h1>
+    <p>Gestiona las experiencias profesionales de tu CV</p>
+  </div>
+
+  <!-- Mensajes de éxito y error -->
+  @if (successMessage) {
+    <div class="alert alert-success">
+      ✅ {{ successMessage }}
+    </div>
+  }
+
+  @if (error) {
+    <div class="alert alert-error">
+      ❌ {{ error }}
+    </div>
+  }
+
+  <!-- Botones de acción - MEJORADOS -->
+  @if (!mostrarFormulario) {
+    <div class="admin-actions">
+      <button (click)="nuevaExperiencia()" class="btn-primary">
+        ➕ Nueva Experiencia
+      </button>
+      <a routerLink="/" class="btn-primary">
+        ← Volver al CV
+      </a>
+    </div>
+  }
+
+  <!-- Formulario de crear/editar -->
+  @if (mostrarFormulario) {
+    <app-experiencia-form
+      [experiencia]="experienciaSeleccionada"
+      [modoEdicion]="modoEdicion"
+      (experienciaGuardada)="onExperienciaGuardada()"
+      (cancelado)="onFormularioCancelado()"
+    ></app-experiencia-form>
+  }
+
+  <!-- Loading spinner -->
+  @if (loading) {
+    <div class="loading">
+      <p>⏳ Cargando experiencias...</p>
+    </div>
+  }
+
+  <!-- Lista de experiencias -->
+  @if (!loading && !mostrarFormulario) {
+    <div class="experiencias-list">
+      <h2>📋 Experiencias Registradas ({{ experiencias.length }})</h2>
+
+      @if (experiencias.length === 0) {
+        <div class="alert alert-info">
+          <p>📝 No hay experiencias registradas aún.</p>
+          <p>Haz clic en "Nueva Experiencia" para agregar la primera.</p>
+        </div>
+      }
+
+      @for (exp of experiencias; track exp._id) {
+        <div class="experiencia-card">
+          <div class="experiencia-header">
+            <h3>{{ exp.puesto }}</h3>
+            @if (exp.actual) {
+              <span class="badge-actual">📍 Actual</span>
+            }
+          </div>
+          
+          <p class="experiencia-empresa">
+            <strong>{{ exp.empresa }}</strong> | {{ exp.ubicacion }}
+          </p>
+          
+          <p class="experiencia-fecha">
+            📅 {{ exp.fechaInicio }} - {{ exp.fechaFin }}
+          </p>
+
+          <div class="experiencia-descripcion">
+            <strong>Responsabilidades:</strong>
+            <ul>
+              @for (desc of exp.descripcion; track $index) {
+                <li>{{ desc }}</li>
+              }
+            </ul>
+          </div>
+
+          <div class="experiencia-actions">
+            <button (click)="editarExperiencia(exp)" class="btn-warning">
+              ✏️ Editar
+            </button>
+            <button (click)="eliminarExperiencia(exp._id!)" class="btn-danger">
+              🗑️ Eliminar
+            </button>
+          </div>
+
+          <div class="experiencia-meta">
+            <small>
+              🕒 Creado: {{ exp.createdAt | date:'short' }} | 
+              Actualizado: {{ exp.updatedAt | date:'short' }}
+            </small>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

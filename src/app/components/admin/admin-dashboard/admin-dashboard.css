@@ -1,0 +1,76 @@
+/* src/app/components/admin/admin-dashboard/admin-dashboard.css */
+
+/* Lista de experiencias */
+.experiencias-list {
+  margin-top: 20px;
+}
+
+/* Botones de acción del admin - MEJORADOS */
+.admin-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+/* Card de experiencia */
+.experiencia-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.experiencia-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.experiencia-header h3 {
+  margin: 0;
+  color: #35424a;
+}
+
+.experiencia-empresa {
+  color: #666;
+  margin: 5px 0;
+}
+
+.experiencia-fecha {
+  color: #888;
+  font-size: 0.95em;
+  margin: 5px 0;
+}
+
+.experiencia-descripcion {
+  margin: 15px 0;
+}
+
+.experiencia-descripcion ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.experiencia-descripcion li {
+  margin: 5px 0;
+}
+
+.experiencia-actions {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.experiencia-meta {
+  margin-top: 10px;
+  color: #999;
+  font-size: 0.85em;
+}

@@ -1,0 +1,64 @@
+<!-- src/app/components/contacto/contacto.html -->
+<header>
+  <h1>¡Trabajemos Juntos!</h1>
+  <p>Estoy disponible para nuevas oportunidades y colaboraciones</p>
+</header>
+
+<section id="contact-page">
+  <div class="contact-intro">
+    <div class="intro-icon">💼</div>
+    <p class="intro-text">
+      ¿Te interesa mi perfil o tienes algún proyecto en mente?
+      Me encantaría escucharte. Puedes contactarme a través de cualquiera
+      de estos medios y te responderé lo más pronto posible.
+    </p>
+  </div>
+
+  <div class="contact-cards-grid">
+    <!-- Email Card -->
+    <div class="contact-card email-card">
+      <div class="card-icon">📧</div>
+      <h3>Email</h3>
+      <p class="card-label">Correo electrónico</p>
+      <a [href]="'mailto:' + contacto.email" class="contact-link" target="_blank">
+        {{ contacto.email }}
+      </a>
+      <div class="card-footer">
+        <span class="badge">Preferido</span>
+      </div>
+    </div>
+
+    <!-- LinkedIn Card -->
+    <div class="contact-card linkedin-card">
+      <div class="card-icon">💼</div>
+      <h3>LinkedIn</h3>
+      <p class="card-label">Red profesional</p>
+      <a [href]="contacto.linkedin" class="contact-link" target="_blank">
+        Ver perfil completo →
+      </a>
+      <div class="card-footer">
+        <span class="badge">Networking</span>
+      </div>
+    </div>
+
+    <!-- WhatsApp Card -->
+    <div class="contact-card whatsapp-card">
+      <div class="card-icon">💬</div>
+      <h3>WhatsApp</h3>
+      <p class="card-label">Mensajería directa</p>
+      <a [href]="contacto.whatsapp" class="contact-link" target="_blank">
+        {{ contacto.telefono }}
+      </a>
+      <div class="card-footer">
+        <span class="badge">Rápido</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-footer">
+    <div class="footer-decoration">✨</div>
+    <p class="footer-text">
+      <strong>Tiempo de respuesta:</strong> Menos de 24 horas en días hábiles
+    </p>
+  </div>
+</section>

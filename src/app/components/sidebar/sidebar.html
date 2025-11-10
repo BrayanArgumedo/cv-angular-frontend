@@ -1,0 +1,57 @@
+<!-- src/app/components/sidebar/sidebar.html -->
+<aside class="sidebar">
+  <!-- Foto de perfil -->
+  <div class="profile-pic-container">
+    <img src="assets/images/foto-perfil.png" alt="Foto de Perfil de Brayan Argumedo">
+  </div>
+
+  <div class="sidebar-info">
+    <!-- Navegación -->
+    <nav>
+      <h3>Navegación</h3>
+      <ul>
+        @for (link of navLinks; track link.path) {
+          <li>
+            <a 
+              [routerLink]="link.path" 
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{exact: link.path === '/'}"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Información de contacto -->
+    <div class="contact-info">
+      <ul>
+        <li>
+          <strong>📧 Email:</strong> 
+          {{ contactInfo.email }}
+        </li>
+        <li>
+          <strong>📱 Teléfono:</strong> 
+          {{ contactInfo.telefono }}
+        </li>
+        <li>
+          <strong>📍 Ubicación:</strong> 
+          {{ contactInfo.ubicacion }}
+        </li>
+        <li>
+          <strong>💼 LinkedIn:</strong> 
+          <a [href]="contactInfo.linkedinUrl" target="_blank">
+            Ver perfil
+          </a>
+        </li>
+        <li>
+          <strong>💬 WhatsApp:</strong> 
+          <a [href]="contactInfo.whatsapp" target="_blank">
+            Enviar mensaje
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</aside>

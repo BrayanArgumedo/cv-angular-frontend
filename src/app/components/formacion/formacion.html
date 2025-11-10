@@ -1,0 +1,20 @@
+<!-- src/app/components/formacion/formacion.html -->
+<header>
+  <h1>Formación Académica</h1>
+</header>
+
+<section id="formacion">
+  @for (edu of educacion; track edu.titulo) {
+    <div class="education-item">
+      <h3>{{ edu.titulo }}</h3>
+      <p>
+        <strong>{{ edu.institucion }}</strong>
+        @if (edu.ubicacion) {
+          | {{ edu.ubicacion }}
+        }
+      </p>
+      <p><em>{{ edu.periodo }}</em></p>
+      <p>{{ edu.descripcion }}</p>
+    </div>
+  }
+</section>

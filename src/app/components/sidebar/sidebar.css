@@ -1,0 +1,24 @@
+/* src/app/components/sidebar/sidebar.css */
+
+/* Estilos específicos del sidebar */
+
+/* Link activo en la navegación */
+.sidebar nav a.active {
+    background-color: #4a5c68;
+    font-weight: bold;
+}
+
+/* Separación entre secciones */
+.sidebar-info > * {
+    margin-bottom: 20px;
+}
+
+/* Enlaces en la info de contacto */
+.contact-info a {
+    color: #5cb3ff;
+    text-decoration: underline;
+}
+
+.contact-info a:hover {
+    color: #ffffff;
+}

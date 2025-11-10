@@ -1,0 +1,57 @@
+<!-- src/app/components/experiencia/experiencia.html -->
+<header>
+  <h1>Experiencia Laboral</h1>
+</header>
+
+<!-- Loading spinner -->
+@if (loading) {
+  <div class="loading">
+    <p>⏳ Cargando experiencias...</p>
+  </div>
+}
+
+<!-- Error message -->
+@if (error && !loading) {
+  <div class="alert alert-error">
+    <p><strong>⚠️ Error:</strong> {{ error }}</p>
+    <p><small>Asegúrate de que el backend esté corriendo en http://localhost:3000</small></p>
+  </div>
+}
+
+<!-- Lista de experiencias desde la API -->
+@if (!loading && !error && experiencias.length > 0) {
+  <section id="experiencia">
+    @for (exp of experiencias; track exp._id) {
+      <div class="job">
+        <h3>{{ exp.puesto }}</h3>
+        <p>
+          <strong>{{ exp.empresa }}</strong> | {{ exp.ubicacion }}
+        </p>
+        <p>
+          <em>{{ exp.fechaInicio }} - {{ exp.fechaFin }}</em>
+          @if (exp.actual) {
+            <span class="badge-actual">📍 Trabajo Actual</span>
+          }
+        </p>
+        <ul>
+          @for (desc of exp.descripcion; track $index) {
+            <li>{{ desc }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </section>
+}
+
+<!-- Mensaje si no hay experiencias -->
+@if (!loading && !error && experiencias.length === 0) {
+  <div class="alert alert-info">
+    <p>📝 No hay experiencias registradas aún.</p>
+    <p>Ve al <a routerLink="/admin">Panel Admin</a> para agregar experiencias.</p>
+  </div>
+}
+
+<!-- Botón para volver al CV -->
+<div class="back-button-container">
+  <a routerLink="/" class="btn">← Volver al CV</a>
+</div>

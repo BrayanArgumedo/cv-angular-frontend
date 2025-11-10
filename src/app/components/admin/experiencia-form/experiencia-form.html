@@ -1,0 +1,132 @@
+<!-- src/app/components/admin/experiencia-form/experiencia-form.html -->
+<div class="form-container">
+  <h2>{{ modoEdicion ? '✏️ Editar Experiencia' : '➕ Nueva Experiencia' }}</h2>
+
+  @if (error) {
+    <div class="alert alert-error">
+      ❌ {{ error }}
+    </div>
+  }
+
+  <form (ngSubmit)="guardar()">
+    <!-- Puesto -->
+    <div class="form-group">
+      <label for="puesto">Puesto *</label>
+      <input
+        type="text"
+        id="puesto"
+        [(ngModel)]="formData.puesto"
+        name="puesto"
+        placeholder="Ej: Desarrollador Full Stack"
+        required
+      />
+    </div>
+
+    <!-- Empresa -->
+    <div class="form-group">
+      <label for="empresa">Empresa *</label>
+      <input
+        type="text"
+        id="empresa"
+        [(ngModel)]="formData.empresa"
+        name="empresa"
+        placeholder="Ej: Tech Solutions SAS"
+        required
+      />
+    </div>
+
+    <!-- Ubicación -->
+    <div class="form-group">
+      <label for="ubicacion">Ubicación *</label>
+      <input
+        type="text"
+        id="ubicacion"
+        [(ngModel)]="formData.ubicacion"
+        name="ubicacion"
+        placeholder="Ej: Montería, Córdoba, Colombia"
+        required
+      />
+    </div>
+
+    <!-- Fecha Inicio -->
+    <div class="form-group">
+      <label for="fechaInicio">Fecha de Inicio *</label>
+      <input
+        type="text"
+        id="fechaInicio"
+        [(ngModel)]="formData.fechaInicio"
+        name="fechaInicio"
+        placeholder="Ej: 2023-01 o Enero 2023"
+        required
+      />
+    </div>
+
+    <!-- Fecha Fin -->
+    <div class="form-group">
+      <label for="fechaFin">Fecha de Fin *</label>
+      <input
+        type="text"
+        id="fechaFin"
+        [(ngModel)]="formData.fechaFin"
+        name="fechaFin"
+        placeholder="Ej: 2024-12 o Actualidad"
+        [disabled]="formData.actual"
+        required
+      />
+    </div>
+
+    <!-- Trabajo Actual -->
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input
+          type="checkbox"
+          [(ngModel)]="formData.actual"
+          name="actual"
+          (change)="onActualChange()"
+        />
+        <span>📍 Es mi trabajo actual</span>
+      </label>
+    </div>
+
+    <!-- Descripciones -->
+    <div class="form-group">
+      <label>Descripción / Responsabilidades *</label>
+      <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">
+        Agrega las responsabilidades y logros de este puesto:
+      </p>
+      
+      @for (desc of formData.descripcion; track $index; let i = $index) {
+        <div class="descripcion-item">
+          <textarea
+            [(ngModel)]="formData.descripcion[i]"
+            [name]="'descripcion' + i"
+            placeholder="Ej: Desarrollo de aplicaciones web con React y Node.js"
+            rows="2"
+          ></textarea>
+          <button
+            type="button"
+            (click)="eliminarDescripcion(i)"
+            class="btn-remove"
+            [disabled]="formData.descripcion.length === 1"
+          >
+            ❌
+          </button>
+        </div>
+      }
+
+      <button type="button" (click)="agregarDescripcion()" class="btn-add">
+        ➕ Agregar otra responsabilidad
+      </button>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        {{ loading ? '⏳ Guardando...' : '💾 Guardar' }}
+      </button>
+      <button type="button" (click)="cancelar()" class="btn" [disabled]="loading">
+        ❌ Cancelar
+      </button>
+    </div>
+  </form>
+</div>
